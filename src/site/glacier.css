@@ -1,0 +1,142 @@
+/* Glacier: portfolio identity, active controls and chart finishes.
+   Shared layout and rounded control shapes live in style.css. */
+:root {
+  .brand svg { display:block; flex:none; width:var(--logo); height:var(--logo); }
+  .brand span { white-space:nowrap; }
+  .brand em, h1 em { font-style:normal; }
+  .eyebrow i, .context span+span:before { background:var(--stroke); }
+  nav, #range, footer button { color:var(--muted); }
+  #cases button:not([aria-pressed=true]):hover { color:var(--ink); background:var(--raised); }
+  #presets button:hover, #reset:hover, #range:hover, footer button:hover { color:var(--ink); }
+  #timeline { border-color:var(--line); }
+  #timeline .inside { background:color-mix(in srgb,var(--accent) 6%,transparent); }
+  #timeline [aria-pressed=true], #timeline button:hover { background:var(--selection); }
+  .meter { background:var(--raised); }
+  footer button:last-child, .choice:hover .icon { color:var(--accent); }
+  .choice small { color:var(--muted); }
+  #desk { color-scheme:inherit; }
+  .paperHead h2 { font-family:var(--display); }
+  #sourceFlag.synthetic:before { outline-color:var(--accent); }
+  #chart [data-label] { pointer-events:none; }
+
+  --logo:36px;
+  .brand { gap:12px; font:400 15px/1.1 var(--mono); text-transform:uppercase; letter-spacing:.02em; }
+  .brand b { font-weight:400; }
+  .brand em { font-weight:700; }
+  .brand em:before { content:'/ '; color:var(--quiet); }
+  nav, footer button, #cases button, #presets button, #reset, #range, #unpin { text-transform:uppercase; font-size:12px; letter-spacing:.035em; }
+  .icon { stroke-width:1.35; }
+  .eyebrow { color:var(--ink); letter-spacing:.09em; font-size:13px; }
+  .eyebrow span { letter-spacing:0; color:var(--accent); }
+  .eyebrow span:before { content:'['; }
+  .eyebrow span:after { content:']'; }
+  .eyebrow i { width:18px; }
+  #cases { gap:4px; }
+  #cases button { min-height:42px; padding:0 15px; border:1px solid transparent; }
+  h1 { font:350 clamp(29px,min(3.75vw,6.3vh),62px)/1.15 var(--display); letter-spacing:-.065em; }
+  h1 em { font-weight:350; color:var(--ink); }
+  h1:before { content:'>'; color:var(--accent); padding-right:.3em; font-weight:700; }
+  .context { font:12px/1.7 var(--mono); letter-spacing:.01em; }
+  #sourceFlag:before { border-radius:1px; }
+  #presets button { min-height:36px; font-size:12px; padding-inline:15px; }
+  #chart { background:radial-gradient(#88a8b32e .7px,transparent .85px) 0 0 / 14px 14px; }
+  #chart g>line[stroke-dasharray] { stroke-dasharray:none; stroke-opacity:.13; stroke-width:1; }
+  #chart [data-label] { paint-order:stroke; stroke:var(--bg); stroke-linejoin:round; stroke-width:4px; font-weight:600; letter-spacing:-.04em; }
+  #tooltip, pre { border-radius:0; }
+  #tooltip { border-color:var(--accent); }
+  #tooltip strong { color:var(--accent); }
+  #timeline button { text-transform:uppercase; }
+  #timeline button:after { content:''; position:absolute; inset:0 auto auto 50%; height:5px; width:1px; background:var(--stroke); }
+  #instruction,#focusHint { font-size:11px; }
+  .rankhead h2 { font-size:13px; text-transform:uppercase; letter-spacing:0; }
+  .rankhead span { font-size:11px; }
+  .rank { gap:10px; }
+  .rank .label,.rank .number { font-size:13px; letter-spacing:-.035em; font-weight:400; }
+  .rank .label:before { display:none; }
+  .rank .number { color:var(--quiet); }
+  .rank .value { font-size:14px; color:var(--hue); }
+  .rank .meter { height:2px; width:auto; overflow:visible; margin-right:5px; border-radius:0; background:#37464c; }
+  .meter i { position:relative; border-radius:0; }
+  .meter i:after { content:''; position:absolute; right:-5px; top:-4px; width:10px; height:10px; box-sizing:border-box; border:2px solid var(--hue); border-radius:50%; background:var(--bg); box-shadow:0 0 7px color-mix(in srgb,var(--hue) 32%,transparent); }
+  .rank[aria-pressed=true] .meter i:after { background:var(--hue); }
+  .rank[aria-pressed=true] .label { text-decoration:none; }
+  .total { font-size:12px; text-transform:uppercase; }
+  .total strong { color:var(--accent); font-weight:500; }
+  #insight { font:400 clamp(16px,1.32vw,22px)/1.45 var(--mono); letter-spacing:-.035em; }
+  #try { font-size:13px; }
+  .paperHead h2 { font-size:24px; }
+  #paper { font-family:'Segoe UI',Arial,sans-serif; }
+  #paper h3, .choice span, #paper .lead { font-size:19px; }
+  .choice small { font-family:var(--mono); }
+}
+
+@media(max-width:1070px) {
+  :root .rank { gap:8px; }
+}
+@media(max-width:880px) {
+  :root {
+    #cases button { font-size:12px; padding-inline:10px; min-height:44px; }
+    #presets button { min-height:44px; }
+    .brand { gap:8px; }
+    .topline { gap:10px; }
+    .rank { min-height:46px; }
+    .eyebrow { font-size:11px; gap:9px; }
+    .rank .value { font-size:13px; }
+    .rank .label { font-size:12px; }
+  }
+}
+@media(max-width:670px) {
+  :root {
+    --logo:34px;
+    .brand svg { width:var(--logo); height:var(--logo); }
+    .context { flex-wrap:wrap; font-size:11px; letter-spacing:0; }
+    #cases button { font-size:12px; padding-inline:6px; gap:5px; }
+    nav { font-size:12px; gap:11px; }
+    .eyebrow { font-size:13px; }
+    #presets button { font-size:12px; }
+    #timeline button { font-size:11px; }
+    #timeline .skip { font-size:0; }
+    .topline { gap:14px; }
+    .brand { font-size:12px; }
+    #presets button { padding-inline:9px; }
+    #reset { font-size:11px; }
+    #instruction { font-size:10px; }
+    h1 { font-size:3.66vw; }
+    .rankhead h2 { font-size:13px; }
+    .rank .value { font-size:12px; }
+  }
+}
+@media(max-width:534px) {
+  :root {
+    #cases { width:100%; }
+    #cases button { flex:auto; padding:0 3px; font-size:12px; }
+    h1 em { display:block; }
+    #cases .icon { width:14px; }
+  }
+  :root h1 { font-size:6.6vw; padding-left:1em; text-indent:-1em; }
+  :root h1 em { text-indent:0; color:var(--accent); }
+}
+@media(max-width:480px) {
+  :root {
+    #reset { font-size:0; }
+    .rank .label,.rank .value { font-size:12px; }
+    #cases button { font-size:11px; }
+    .brand span { font-size:11px; }
+    .context { font-size:10px; }
+  }
+}
+@media(max-width:380px) {
+  :root {
+    --logo:29px;
+    .brand { gap:6px; }
+    .eyebrow { font-size:12px; }
+    #presets button { font-size:11px; padding-inline:6px; }
+    #timeline button { font-size:10px; }
+    .context { gap:5px; }
+  }
+  :root .brand span { display:grid; font-size:10px; }
+  :root .brand em:before { content:''; }
+}
+@media(pointer:coarse) {
+  :root :is(#cases,#presets) button { min-height:44px; }
+}

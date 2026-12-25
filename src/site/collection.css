@@ -1,0 +1,136 @@
+/* The same Glacier page continues vertically, with a shared reading desk. */
+.mast { position:sticky; top:0; background:var(--bg); z-index:8; }
+main>section { scroll-margin-top:clamp(68px,9vh,92px); }
+main>section:focus { outline:none; }
+.additional { display:flow-root; padding-top:1px; }
+.additional .topline { flex-wrap:wrap; }
+.figureQuestion {
+  font:350 clamp(29px,min(3.75vw,6.3vh),62px)/1.15 var(--display);
+  letter-spacing:-.065em; margin:10px 0 17px; text-wrap:balance;
+}
+.figureQuestion em { font-style:normal; }
+.figureQuestion:before { content:'>'; color:var(--accent); padding-right:.3em; font-weight:700; }
+.additional .context { flex-wrap:wrap; }
+.additional .synthetic { color:var(--ink); gap:8px; }
+.additional .synthetic:before { content:''; width:7px; height:7px; outline:1px dashed var(--accent); }
+.caseTabs,.controls,.setting,.setting label,.figureNav,.indexLinks { display:flex; align-items:center; gap:6px; }
+.caseTabs { gap:4px; color:var(--muted); max-width:100%; }
+.caseTabs button,.pill,.restore,.figureNav button,.indexLinks button {
+  font:500 12px/1.35 var(--mono); letter-spacing:.035em; text-transform:uppercase; color:var(--muted);
+}
+.caseTabs button { padding:0 15px; border:1px solid transparent; border-radius:24px; min-height:42px; }
+.caseTabs button:hover,.pill:hover,.restore:hover,.indexLinks button:hover { color:var(--ink); background:var(--raised); }
+.caseTabs button[aria-pressed=true] { color:var(--bg); background:var(--accent); font-weight:700; }
+.controls { flex-wrap:wrap; gap:10px 18px; min-width:0; max-width:100%; }
+.setting { max-width:100%; flex-wrap:wrap; }
+.setting label,.settingName { font-size:12px; color:var(--muted); }
+.setting label { gap:9px; max-width:100%; }
+.setting select,.pill { background:var(--bg); border:1px solid var(--line); border-radius:20px; font:12px var(--mono); min-height:36px; padding:4px 12px; }
+.setting select { max-width:min(245px,100%); color:var(--ink); min-width:0; text-overflow:ellipsis; cursor:pointer; }
+.pill { text-transform:none; }
+.pill[aria-pressed=true] { color:var(--accent); border-color:var(--accent); background:var(--selection); }
+.restore { flex:none; }
+.rangeGroup output { color:var(--accent); }
+.setting input { accent-color:var(--accent); width:clamp(96px,12vw,200px); cursor:pointer; min-height:36px; margin:0; }
+.additional input:focus-visible { outline:2px solid var(--accent); outline-offset:1px; }
+.surface { width:100%; height:clamp(350px,44vh,430px); position:relative; background:radial-gradient(#88a8b32e .7px,transparent .85px) 0 0 / 14px 14px; }
+.surface>svg { display:block; overflow:visible; font-family:var(--mono); }
+.surface text { user-select:none; }
+.surface .pickable { cursor:pointer; }
+.surface .pickable:hover { filter:brightness(1.24); }
+.figureHint { color:var(--quiet); font-size:11px; border-top:1px solid var(--line); padding:11px 0 5px; margin-top:8px; }
+.additional .rankhead h3 { font:550 13px/1.5 var(--mono); text-transform:uppercase; }
+.stats { display:flex; flex-direction:column; flex:1; justify-content:center; }
+.stat { display:flex; justify-content:space-between; align-items:center; gap:12px; flex:1; border-top:1px solid var(--line); padding:14px 0; font-size:13px; color:var(--muted); text-align:left; line-height:1.5; }
+.stat span,.stat b { overflow-wrap:anywhere; }
+.stat b { font-size:15px; font-weight:500; text-align:right; letter-spacing:-.03em; }
+button.stat span:after { content:' ↗'; color:var(--accent); }
+button.stat:hover { background:var(--raised); }
+.summary { font:400 clamp(16px,1.32vw,22px)/1.45 var(--mono); letter-spacing:-.035em; }
+.tryCase { text-align:left; font-size:13px; color:var(--accent); min-height:32px; }
+.tryCase:hover { text-decoration:underline; text-underline-offset:3px; }
+.figureNav { order:4; gap:12px; margin:0 0 clamp(14px,3vh,40px); padding:6px 0 12px; border-bottom:1px solid var(--line); }
+.figureNav button { font-size:11px; letter-spacing:.075em; }
+.figureNav button:hover,.figureNav .nextFig { color:var(--accent); }
+.nextFig { margin-left:auto; text-align:right; }
+.prevFig { text-align:left; }
+#paper .indexRow .choice { padding:12px 0 5px; min-height:76px; }
+.indexRow .choice>svg:first-child:not(.icon) { height:66px; pointer-events:none; }
+.indexRow .choice span { font:16px/1.4 var(--mono); }
+.indexRow .choice small { color:var(--muted); }
+.indexLinks { flex-wrap:wrap; margin-bottom:10px; }
+.indexLinks button { text-transform:none; border-radius:20px; padding:0 9px; min-height:34px; color:var(--accent); }
+.caseFault { color:#ffaf71; padding:24px 0; }
+.rivals { list-style:none; padding:0; margin:14px 0 20px; border-bottom:1px solid var(--line); }
+.rivals li { padding:12px 0; border-top:1px solid var(--line); font:500 14px/1.45 var(--mono); color:var(--ink); }
+.rivals li:before { content:'↳'; padding-right:10px; color:var(--accent); }
+.topicFilter { display:flex; flex-wrap:wrap; gap:6px; padding-bottom:10px; }
+.topicFilter .pill { min-height:44px; }
+.indexRow[hidden],.indexLinks button[hidden] { display:none; }
+.caseTabs { flex-wrap:wrap; }
+.caseTabs button { white-space:normal; }
+/* Keep real draggable range inputs in place while replacing the SVG. */
+.surface input { appearance:none; position:absolute; left:5px; width:calc(100% - 10px); height:32px; transform:translateY(-50%); margin:0; cursor:ew-resize; background:transparent; }
+.surface input::-webkit-slider-runnable-track { height:2px; background:#465c68; }
+.surface input::-webkit-slider-thumb { appearance:none; background:var(--accent); border-radius:50%; width:14px; height:14px; margin-top:-6px; border:2px solid var(--bg); box-shadow:0 0 0 1px var(--accent); }
+.surface input::-moz-range-track { height:2px; background:#465c68; }
+.surface input::-moz-range-thumb { width:12px; height:12px; border:1px solid var(--bg); background:var(--accent); border-radius:50%; }
+@media(min-width:881px) and (max-height:825px){
+  .additional .topline { margin-top:6px; }
+  .figureQuestion { margin:5px 0 10px; }
+  .figureNav { margin-bottom:10px; }
+}
+@media(max-width:1070px){
+  .caseTabs button { padding-inline:10px; }
+  .additional .eyebrow { gap:8px; }
+}
+@media(max-width:880px){
+  .additional { display:flex; flex-direction:column; }
+  .additional .topline { gap:12px; }
+  .additional .finding { order:1; }
+  .additional aside { order:2; }
+  .additional footer { order:3; }
+  .stat { min-height:44px; padding:8px 0; }
+  .caseTabs button { font-size:12px; }
+  .caseTabs button,.pill,.setting select,.setting input,.restore,.indexLinks button { min-height:44px; }
+  .figureQuestion { margin-top:18px; }
+}
+@media(max-width:670px){
+  main>section { scroll-margin-top:60px; }
+  .additional .topline { flex-direction:column-reverse; align-items:stretch; }
+  .additional .eyebrow span,.additional .eyebrow i { display:inline; }
+  .caseTabs { width:100%; justify-content:flex-start; }
+  .caseTabs button { padding-inline:6px; font-size:11px; gap:5px; }
+  .figureQuestion { font-size:clamp(22px,5.8vw,32px); padding-left:1em; text-indent:-1em; margin:10px 0 12px; }
+  .figureQuestion em { display:block; color:var(--accent); text-indent:0; }
+  .additional .context { gap:7px; font-size:11px; }
+  .additional .tools { align-items:flex-start; gap:4px; }
+  .controls { gap:4px 8px; }
+  .setting { gap:4px; }
+  .setting label { font-size:11px; gap:6px; }
+  .setting select,.pill { padding-inline:9px; font-size:11px; }
+  .setting .rangeGroup { flex-wrap:wrap; }
+  .settingName { font-size:11px; }
+  .surface { height:355px; }
+  [data-visual=strips] .surface { height:410px; }
+  .figureNav { margin-bottom:12px; }
+  .figureNav button { font-size:10px; }
+  .stat b { font-size:14px; }
+  .indexLinks { gap:0; }
+  .indexLinks button { font-size:11px; }
+}
+@media(max-width:480px){
+  .caseTabs { gap:2px; }
+  .caseTabs button { flex:auto; font-size:10.5px; padding:3px 4px; }
+  .caseTabs .icon { display:none; }
+  .restore { width:38px; font-size:0; gap:0; }
+  .restore .icon { width:19px; height:19px; }
+  .indexLinks button { padding-inline:5px; }
+  .indexRow .choice span { font-size:14px; }
+  .setting select { padding-inline:6px; }
+  .pill { padding-inline:7px; }
+  .tryCase { min-height:44px; }
+}
+@media(pointer:coarse){
+  .caseTabs button,.pill,.setting select,.restore,.surface input { min-height:44px; }
+}

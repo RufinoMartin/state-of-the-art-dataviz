@@ -1,0 +1,12 @@
+/Design/
+/PLAN.md
+/dist/
+/.local/
+.env*
+*.pem
+*.key
+__pycache__/
+.venv/
+node_modules/
+/docs/pilot.md
+/docs/template-studies.md
